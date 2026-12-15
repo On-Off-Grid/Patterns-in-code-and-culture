@@ -17,7 +17,21 @@ is no manual server to run.
 ## 1. Publishing a new write-up (step by step)
 
 ### Step 1 — Create the Markdown source
-Add a new file under `content/notes/published/<slug>.md` with YAML frontmatter:
+
+**Quickest:** scaffold the file with the generator, which writes the frontmatter
+as placeholders and a body paste-area for you:
+
+```bash
+python3 scripts/new_post.py my-note-slug --title "My Note Title"
+# then open content/notes/published/my-note-slug.md, fill the <...> placeholders,
+# paste your Markdown into the body, and set status: "published".
+```
+Handy flags: `--pillar <name>`, `--tags "a,b,c"`, `--summary "…"`, `--date YYYY-MM-DD`,
+`--body-file draft.md` (or `-` to read the body from stdin), `--force` to overwrite.
+Run with no slug to get a dated draft file you rename later. The file starts as
+`status: "draft"` so a half-filled template is never built until you're ready.
+
+**Or by hand:** add a new file under `content/notes/published/<slug>.md` with YAML frontmatter:
 
 ```yaml
 ---

@@ -23,7 +23,7 @@ This repository uses a zero-framework, static-first architecture. HTML post gene
 
 ## 🚀 How to Build the Blog
 
-1. Add or edit a Markdown file in `content/notes/published/my-note.md` with standard YAML frontmatter:
+1. Scaffold a new note with `python3 scripts/new_post.py my-note-slug --title "My Note"` (writes placeholder frontmatter + a body paste-area), or add/edit a Markdown file in `content/notes/published/my-note.md` by hand with standard YAML frontmatter:
    ```yaml
    ---
    title: "My Note Title"
