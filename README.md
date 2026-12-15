@@ -2,6 +2,10 @@
 
 A static personal blog and engineering notebook serving thoughts across systems, networking, agriculture/AI, and philosophy.
 
+**Live:** https://patterns-in-code-and-culture.pages.dev — hosted free on Cloudflare Pages, auto-deployed on every push to `main`.
+
+> For the full step-by-step maintenance guide (authoring, pillars, build, deploy), see **[WORKFLOW.md](WORKFLOW.md)**.
+
 ---
 
 ## 🛠️ Build Requirements & Setup
@@ -44,6 +48,18 @@ This repository uses a zero-framework, static-first architecture. HTML post gene
    - Renders HTML post files into `content/posts/<slug>.html`.
    - Formats `YYYY-MM-DD` dates into readable display strings.
    - Updates pillar-grouped section blocks in `blog.html` between `<!-- POSTS:START -->` and `<!-- POSTS:END -->`.
+
+---
+
+## 🌐 Deployment
+
+Hosted on **Cloudflare Pages** (production branch `main`, framework preset *None*,
+build command `pip install markdown && python3 scripts/build_blog.py`, output
+directory `/`). **Merging to `main` auto-builds and deploys** to
+https://patterns-in-code-and-culture.pages.dev; PRs get preview deployments.
+The built HTML is committed too, so if the build step ever fails the committed
+files still serve. Full details and the pointer-bump step are in
+[WORKFLOW.md](WORKFLOW.md).
 
 ---
 
