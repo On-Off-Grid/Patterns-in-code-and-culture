@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reverse Engineering &amp; Security — Patterns in Code and Culture</title>
+  <meta name="description" content="Binary analysis, vulnerability research, controlled exploitation, security experiments and bug bounty." />
+  <link rel="canonical" href="https://patterns-in-code-and-culture.pages.dev/pillar/reverse-engineering-security.html" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Patterns in Code and Culture" />
+  <meta property="og:title" content="Reverse Engineering &amp; Security — Patterns in Code and Culture" />
+  <meta property="og:description" content="Binary analysis, vulnerability research, controlled exploitation, security experiments and bug bounty." />
+  <meta property="og:url" content="https://patterns-in-code-and-culture.pages.dev/pillar/reverse-engineering-security.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="alternate" type="application/rss+xml" title="Patterns in Code and Culture" href="/feed.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f1e8'/%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='%230a6a70'%3E%E2%97%A7%3C/text%3E%3C/svg%3E" />
+
+  <!--
+    FONTS
+    - Zodiak: reflective, editorial serif for display + article headings.
+    - Satoshi: clean sans for UI and long-form body text.
+  -->
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+
+  <!-- Pre-paint theme: resolve saved choice / system preference before first paint (no flash). -->
+  <script>
+    (function () {
+      try {
+        var t = null;
+        try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") { t = localStorage.getItem("theme"); }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+<body class="nav-pillars">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+
+  <!-- =========================================================
+       SITE HEADER (single source — edit here, applies site-wide)
+     ========================================================= -->
+  <header class="site-chrome">
+    <!-- Magazine masthead: shown on the home page (Inkwell-style) -->
+    <div class="masthead">
+      <div class="container masthead__bar">
+        <span>No. 01 · Est. 2026</span>
+        <span class="masthead__mid">Notes of a Self-Aware Engineer</span>
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+      </div>
+      <div class="container masthead__top">
+        <a class="masthead__word" href="/">Patterns in Code &amp; Culture</a>
+        <p class="masthead__tag">A working notebook on machines, security, and the culture around them.</p>
+      </div>
+    </div>
+
+    <!-- Sticky nav row: centred middot nav on every page; compact brand on inner pages -->
+    <div class="navbar">
+      <div class="container navbar__in">
+        <a class="brand" href="/" aria-label="Patterns in Code and Culture — home">
+          <span class="brand-mark" aria-hidden="true">◧</span>
+          <span class="brand-text">
+            <span class="brand-title">Patterns in Code &amp; Culture</span>
+            <span class="brand-sub">Notes of a Self-Aware Engineer</span>
+          </span>
+        </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="/" data-nav="home">Home</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/pillars.html" data-nav="pillars">Pillars</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/blog.html" data-nav="archive">Archive</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/now.html" data-nav="now">Now</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/about.html" data-nav="about">About</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+        </nav>
+        <div class="navbar__actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Toggle light / dark">
+            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/pillars.html" data-nav="pillars">Pillars</a>
+      <a href="/blog.html" data-nav="archive">Archive</a>
+      <a href="/now.html" data-nav="now">Now</a>
+      <a href="/about.html" data-nav="about">About</a>
+      <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <p class="num">Pillar 02</p>
+        <h1>Reverse Engineering &amp; Security</h1>
+        <p>Binary analysis, vulnerability research, controlled exploitation, security experiments and bug bounty.</p>
+      </div>
+      <section class="section" style="padding-top:2.5rem">
+        <p class="arc-empty" style="border-top:0"><b>No entries yet.</b> This pillar opens with a short in-progress state until its first note lands — so an empty pillar never looks like active content.</p>
+        <p style="margin-top:1.6rem"><a class="button button-secondary" href="/blog.html">Browse the full archive</a></p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       SITE FOOTER (single source)
+     ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Patterns in Code &amp; Culture</strong> — Notes of a Self-Aware Engineer.</p>
+      <p class="footer-links">
+        <a href="/blog.html">Archive</a> ·
+        <a href="/feed.xml">RSS</a> ·
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+        <a href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Behaviour (single source): theme toggle, mobile menu, reading progress, TOC scrollspy. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+
+      /* Theme toggle + system sync (only while the visitor hasn't chosen) */
+      var toggle = document.querySelector("[data-theme-toggle]");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        });
+      }
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onMq = function (e) {
+        var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {}
+        if (!saved) root.setAttribute("data-theme", e.matches ? "dark" : "light");
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+      /* Mobile menu */
+      var nt = document.getElementById("navToggle");
+      var mn = document.getElementById("mobileNav");
+      if (nt && mn) {
+        nt.addEventListener("click", function () {
+          var open = mn.classList.toggle("is-open");
+          nt.setAttribute("aria-expanded", String(open));
+        });
+        mn.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mn.classList.contains("is-open")) { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); nt.focus(); }
+        });
+      }
+
+      /* Reading progress (article pages only) */
+      var bar = document.getElementById("readingBar");
+      var article = document.querySelector(".post-layout, .post-content");
+      if (bar && article) {
+        var ticking = false;
+        var upd = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var f = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+          bar.style.transform = "scaleX(" + f + ")";
+          var mark = document.getElementById("rulerMark");
+          if (mark) mark.style.top = (f * 100) + "%";
+          ticking = false;
+        };
+        window.addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+        window.addEventListener("resize", upd); upd();
+      }
+
+      /* TOC scrollspy */
+      var tocLinks = [].slice.call(document.querySelectorAll(".post-toc a"));
+      if (tocLinks.length && "IntersectionObserver" in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { var id = (a.getAttribute("href") || "").replace(/^#/, ""); var t = document.getElementById(id); if (t) map[id] = a; });
+        var obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { tocLinks.forEach(function (l) { l.classList.remove("active"); }); if (map[e.target.id]) map[e.target.id].classList.add("active"); }
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) obs.observe(t); });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -2,207 +2,208 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patterns in Code and Culture</title>
-  <meta
-    name="description"
-    content="Patterns in Code and Culture — Notes of a Self-Aware Engineer exploring AI, systems, society, and agriculture."
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Patterns in Code and Culture</title>
+  <meta name="description" content="About the author and the journal: documenting the climb from student to systems engineer." />
+  <link rel="canonical" href="https://patterns-in-code-and-culture.pages.dev/about.html" />
+
+  <!-- Social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Patterns in Code and Culture" />
+  <meta property="og:title" content="About — Patterns in Code and Culture" />
+  <meta property="og:description" content="About the author and the journal: documenting the climb from student to systems engineer." />
+  <meta property="og:url" content="https://patterns-in-code-and-culture.pages.dev/about.html" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="alternate" type="application/rss+xml" title="Patterns in Code and Culture" href="/feed.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f1e8'/%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='%230a6a70'%3E%E2%97%A7%3C/text%3E%3C/svg%3E" />
 
   <!--
-    FONT LOADING
-    - Zodiak: gives the headings a more reflective/editorial feeling.
-    - Satoshi: keeps paragraphs and UI text clean and readable.
+    FONTS
+    - Zodiak: reflective, editorial serif for display + article headings.
+    - Satoshi: clean sans for UI and long-form body text.
   -->
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,500,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
 
-  <!-- External stylesheet: easier to learn, edit, and grow over time. -->
-  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <!-- Pre-paint theme: resolve saved choice / system preference before first paint (no flash). -->
+  <script>
+    (function () {
+      try {
+        var t = null;
+        try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") { t = localStorage.getItem("theme"); }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
-<body>
-  <!--
-    SKIP LINK
-    Helps keyboard users jump directly to the main content.
-  -->
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body class="nav-about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
 
   <!-- =========================================================
-       1. SITE HEADER
-       - Brand / site title
-       - Navigation
-       - Theme toggle (light / dark)
+       SITE HEADER (single source — edit here, applies site-wide)
      ========================================================= -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Patterns in Code and Culture home">
-        <span class="brand-mark" aria-hidden="true">◧</span>
-        <span class="brand-text-wrap">
-          <span class="brand-title">Patterns in Code and Culture</span>
-          <span class="brand-subtitle">Notes of a Self-Aware Engineer</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/pillars.html">Pillars</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/now.html">Now</a>
-      </nav>
-
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-        <span aria-hidden="true">◐</span>
-      </button>
+  <header class="site-chrome">
+    <!-- Magazine masthead: shown on the home page (Inkwell-style) -->
+    <div class="masthead">
+      <div class="container masthead__bar">
+        <span>No. 01 · Est. 2026</span>
+        <span class="masthead__mid">Notes of a Self-Aware Engineer</span>
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+      </div>
+      <div class="container masthead__top">
+        <a class="masthead__word" href="/">Patterns in Code &amp; Culture</a>
+        <p class="masthead__tag">A working notebook on machines, security, and the culture around them.</p>
+      </div>
     </div>
+
+    <!-- Sticky nav row: centred middot nav on every page; compact brand on inner pages -->
+    <div class="navbar">
+      <div class="container navbar__in">
+        <a class="brand" href="/" aria-label="Patterns in Code and Culture — home">
+          <span class="brand-mark" aria-hidden="true">◧</span>
+          <span class="brand-text">
+            <span class="brand-title">Patterns in Code &amp; Culture</span>
+            <span class="brand-sub">Notes of a Self-Aware Engineer</span>
+          </span>
+        </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="/" data-nav="home">Home</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/pillars.html" data-nav="pillars">Pillars</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/blog.html" data-nav="archive">Archive</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/now.html" data-nav="now">Now</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/about.html" data-nav="about">About</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+        </nav>
+        <div class="navbar__actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Toggle light / dark">
+            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/pillars.html" data-nav="pillars">Pillars</a>
+      <a href="/blog.html" data-nav="archive">Archive</a>
+      <a href="/now.html" data-nav="now">Now</a>
+      <a href="/about.html" data-nav="about">About</a>
+      <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+    </nav>
   </header>
 
-  <main id="main-content">
-	  <!-- pitstop -->
-     <section class="section" id="about-hero">
-      <div class="container section-intro">
-        <div>
-          <p class="section-label">About the blog<br></br></p>
-          <h1>Patterns in Code and Culture is where I document how my thinking evolves.</h1>
-        </div>
-        <p class="section-text">
-          This Blog is a personal journal in public--a space to track what I learn in tech,
-          AI, society, psychology, and agriculture while growing from student to systems thinker.
-        </p>
+  <main id="main">
+    <div class="container">
+      <div class="page-head"><p class="num">About</p>
+        <h1>Where I document how my thinking evolves.</h1>
+        <p>A personal journal in public — tracking what I learn across systems, security, hardware and the culture of technology, while growing from student to engineer.</p>
       </div>
-     </section>
-     <section class="section" id="who-i-am">
-      <div class="container section-intro">
+      <section class="section about-grid" style="padding-top:2.5rem">
         <div>
-          <p class="section-label">Who I am<br></br></p>
-          <h2>A learner, builder, and observer trying to connect systems with lived reality.<br></br></h2>
-        </div>  
-        <p class="section-text">
-        I am documenting my path from student to engineer, and hopefully toward AI research
-        and systems thinking. I'm interested in how technology shapes people, how people shape technology,
-        and how those ideas might also connect to agriculture and smart farming.
-        </p>
-      </div>
-     </section>
-     <section class="section" id="why-writing">
-      <div class="container section-intro">
-        <div>
-          <p class="section-label">Why I'm writing<br></br></p>
-          <h2>A working memory for ideas, mistakes, and shifts in perspective.</h2>
+          <p class="kicker">Who I am</p>
+          <h2>A learner, builder and observer connecting systems with lived reality.</h2>
+          <p>I'm Souhail Ouichou, based in Morocco. I'm working up from C and assembly toward reverse engineering, operating systems and embedded/hardware security. I'm interested in how technology shapes people, how people shape technology, and where those ideas meet the machine.</p>
+          <p style="margin-top:0.8rem">Some entries are short lab notes; some are longer essays. The goal is not to sound finished — it is to leave a faithful record of how understanding is built.</p>
         </div>
-        <p class="section-text">
-          I want this space to help me remember what I learn, what I question, and how my mindset
-          changes over time. Some posts will be rough notes, some will be essays, and some will
-          simply capture observations I do not want to lose.
-        </p>
-      </div> 
-     </section>
-     <section class="section" id="pillars-overview">
-      <div class="container">
-        <div class="section-intro narrow intro">
-          <div>
-            <p class="section-label">The four pillars<br></br></p>
-            <h2>The themes this blog will keep returning to.<br></br></h2>
-          </div>
-            <p class="section-text">
-              These pillars help me organize my writing so the blog stays personal, interdisciplinary,
-              and grounded in the questions I actually care about.
-            </p>
-        </div>
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <p class="pillar-number">01</p>
-            <h3>From student to systems</h3>
-            <p>
-              Notes from my journey in Tech/IT, AI, tools, research, and the gradual development
-              of a systems mindset.
-            </p>
-          </article>
-          <article class="pillar-card">
-            <p class="pillar-number">02</p>
-            <h3>From fields to models</h3>
-            <p>
-              Reflection on agriculture, startup realities, and the future connection between farming, data, and intelligent systems.
-            </p>
-          </article>
-          <article class="pillar-card">
-            <p class="pillar-number">03</p>
-            <h3>Beyond the herd</h3>
-            <p>
-              Observations on society, psychology, human behavior, and the common misconceptions
-              people carry about technology and AI.
-            </p>
-          </article>
-          <article class="pillar-card">
-            <p class="pillar-number">04</p>
-            <h3>Working memory</h3>
-            <p>
-              A place for reflective notes, evolving opinions, raw thoughts, and lessons I want to preserve as I grow.
-            </p>
-          </article>
-        </div>
-      </div>
-     </section>
-     <section class="section" id="closing-note">
-      <div class="container split-layout">
-        <div>
-          <p class="section-label">Closing note<br></br></p>
-          <h2>This blog is meant to grow in public, not appear fully formed.<br></br></h2>
-          <p class="section-text">
-            I am starting with clarity of intention, not perfection of execution. The writing,
-            structure, and design will evolve with time, just like the person behind them.
-          </p>
-        </div>
+        <aside class="xcard"><p class="kicker">Elsewhere</p><h3>Engineering portfolio</h3><p>Selected systems and security projects, and where the work is heading.</p><a class="button button-primary" href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Visit the portfolio →</a></aside>
+      </section>
+    </div>
 
-        <div class="quote-box">
-          <p>
-            “I’m not building a finished identity here. I’m building a place where change can be documented honestly.”
-          </p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- =========================================================
-       6. FOOTER
-       - Small closing statement.
-       - Can later hold social links, email, newsletter, or copyright.
+       SITE FOOTER (single source)
      ========================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Patterns in Code and Culture — Notes of a Self-Aware Engineer.</p>
-      <p>Built as a homepage draft meant to evolve over time.</p>
+      <p><strong>Patterns in Code &amp; Culture</strong> — Notes of a Self-Aware Engineer.</p>
+      <p class="footer-links">
+        <a href="/blog.html">Archive</a> ·
+        <a href="/feed.xml">RSS</a> ·
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+        <a href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
   </footer>
 
+  <!-- Behaviour (single source): theme toggle, mobile menu, reading progress, TOC scrollspy. -->
   <script>
-    /*
-      PERSISTENT THEME TOGGLE
-      - Saves theme choice to localStorage so it persists across page navigations.
-      - Gracefully falls back if localStorage is restricted in sandboxed environments.
-    */
     (function () {
-      const root = document.documentElement;
-      const toggle = document.querySelector('[data-theme-toggle]');
+      var root = document.documentElement;
 
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('theme');
-      } catch (e) {}
-
-      let theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      root.setAttribute('data-theme', theme);
-
+      /* Theme toggle + system sync (only while the visitor hasn't chosen) */
+      var toggle = document.querySelector("[data-theme-toggle]");
       if (toggle) {
-        toggle.addEventListener('click', function () {
-          theme = theme === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', theme);
-          try {
-            localStorage.setItem('theme', theme);
-          } catch (e) {}
+        toggle.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
-    }());
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onMq = function (e) {
+        var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {}
+        if (!saved) root.setAttribute("data-theme", e.matches ? "dark" : "light");
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+      /* Mobile menu */
+      var nt = document.getElementById("navToggle");
+      var mn = document.getElementById("mobileNav");
+      if (nt && mn) {
+        nt.addEventListener("click", function () {
+          var open = mn.classList.toggle("is-open");
+          nt.setAttribute("aria-expanded", String(open));
+        });
+        mn.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mn.classList.contains("is-open")) { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); nt.focus(); }
+        });
+      }
+
+      /* Reading progress (article pages only) */
+      var bar = document.getElementById("readingBar");
+      var article = document.querySelector(".post-layout, .post-content");
+      if (bar && article) {
+        var ticking = false;
+        var upd = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var f = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+          bar.style.transform = "scaleX(" + f + ")";
+          var mark = document.getElementById("rulerMark");
+          if (mark) mark.style.top = (f * 100) + "%";
+          ticking = false;
+        };
+        window.addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+        window.addEventListener("resize", upd); upd();
+      }
+
+      /* TOC scrollspy */
+      var tocLinks = [].slice.call(document.querySelectorAll(".post-toc a"));
+      if (tocLinks.length && "IntersectionObserver" in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { var id = (a.getAttribute("href") || "").replace(/^#/, ""); var t = document.getElementById(id); if (t) map[id] = a; });
+        var obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { tocLinks.forEach(function (l) { l.classList.remove("active"); }); if (map[e.target.id]) map[e.target.id].classList.add("active"); }
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) obs.observe(t); });
+      }
+    })();
   </script>
 </body>
 </html>

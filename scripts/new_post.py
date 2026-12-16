@@ -29,12 +29,12 @@ from pathlib import Path
 
 # Keep in sync with PILLARS in build_blog.py.
 PILLARS = {
-    "student-to-systems": "Tech/IT, AI, research, tools, systems thinking",
-    "fields-to-models": "Agriculture, startups, farming technology",
-    "beyond-the-herd": "Society, psychology, human behaviour",
-    "working-memory": "Meta-journal: ideas, mindset shifts, revisited lessons",
+    "machine-internals": "C, assembly, architecture, memory, OS, processes, networking",
+    "reverse-engineering-security": "Binary analysis, vuln research, exploitation, bug bounty",
+    "embedded-connected": "IoT, firmware, microcontrollers, hardware protocols, device security",
+    "culture-field-notes": "Reflections, society, interdisciplinary notes, tech & culture",
 }
-DEFAULT_PILLAR = "working-memory"
+DEFAULT_PILLAR = "culture-field-notes"
 
 # Placeholder markers (so an unfilled template is easy to spot and easy to grep).
 PH_TITLE = "<TITLE — e.g. Debugging a Linux memory leak>"
@@ -58,7 +58,6 @@ def render_tags(tags) -> str:
 
 def build_template(title, slug, date_str, pillar, tags, summary, status, body) -> str:
     pillar_options = " | ".join(PILLARS.keys())
-    heading = title if title != PH_TITLE else "<TITLE — same as above; this is the heading shown on the page>"
     return f"""---
 # Fill every field below, then set status to "published".
 # pillar must be one of: {pillar_options}
@@ -70,8 +69,6 @@ tags: {render_tags(tags)}
 summary: "{summary}"
 status: "{status}"
 ---
-
-# {heading}
 
 {body}
 """
