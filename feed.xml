@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+    <title>Patterns in Code and Culture</title>
+    <link>https://patterns-in-code-and-culture.pages.dev/</link>
+    <description>A working notebook on computer systems, reverse engineering, embedded devices, and the culture around technology.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 15 Jun 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Who Are We?</title>
+      <link>https://patterns-in-code-and-culture.pages.dev/content/posts/who-are-we.html</link>
+      <guid>https://patterns-in-code-and-culture.pages.dev/content/posts/who-are-we.html</guid>
+      <pubDate>Mon, 15 Jun 2026 00:00:00 +0000</pubDate>
+      <category>Culture &amp; Field Notes</category>
+      <description>A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming.</description>
+    </item>
+</channel></rss>

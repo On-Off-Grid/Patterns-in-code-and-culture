@@ -2,7 +2,7 @@
 title: "Who Are We?"
 slug: "who-are-we"
 date: "2026-06-15"
-pillar: "beyond-the-herd"
+pillar: "culture-field-notes"
 tags: ["society", "psychology", "origins"]
 summary: "A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming."
 status: "published"
@@ -18,11 +18,11 @@ Before we go any further, a small disclaimer: both the scientific and Islamic st
 
 ## The scientific timeline
 
-Before any scripture is read, the cosmos already seems to be speaking in its own language of time — the scientific lens takes us into a history measured not in generations, but in millions and billions of years by looking at fossils, stars, and genetic evidence. Current cosmology places the universe at about **13.8 billion years old**,[6] beginning from an extremely hot and dense early state. As the universe cools and structures form, the story narrows from galaxies to planets, and from planets to traces of humanity emerging from stone and bone.
+Before any scripture is read, the cosmos already seems to be speaking in its own language of time — the scientific lens takes us into a history measured not in generations, but in millions and billions of years by looking at fossils, stars, and genetic evidence. Current cosmology places the universe at about **13.8 billion years old**,[^6] beginning from an extremely hot and dense early state. As the universe cools and structures form, the story narrows from galaxies to planets, and from planets to traces of humanity emerging from stone and bone.
 
-One of the most important of those traces was found at **Jebel Irhoud**[1] in Morocco, where fossils of early *Homo sapiens* pushed our species' history much deeper into the past than many had imagined.
+One of the most important of those traces was found at **Jebel Irhoud**[^1] in Morocco, where fossils of early *Homo sapiens* pushed our species' history much deeper into the past than many had imagined.
 
-The scientific story of *Homo sapiens* is not a story of simple “caveman” becoming modern people overnight. It is a long history of gradual change: stone tools, fire, hunting strategies, migration, symbolic behavior, and eventually agriculture and settled life. In that timeline, our species appears not as instantly complete in every sense, but as developing over time through a long process of adaptation and culture.[2][3]
+The scientific story of *Homo sapiens* is not a story of simple “caveman” becoming modern people overnight. It is a long history of gradual change: stone tools, fire, hunting strategies, migration, symbolic behavior, and eventually agriculture and settled life. In that timeline, our species appears not as instantly complete in every sense, but as developing over time through a long process of adaptation and culture.[^2][^3]
 
 In that sense, the scientific timeline presents humanity as **unfolding over time**, rather than arriving all at once in a fully articulated form. This slow biological and cultural unfolding raises a deeper question: *is the first fully responsible human in the Qur'an's sense the same thing as the first anatomically modern human in the scientific sense?*
 
@@ -30,11 +30,11 @@ In that sense, the scientific timeline presents humanity as **unfolding over tim
 
 ## The Qur’anic timeline of Adam
 
-Classical Muslim sources generally describe **Adam** as a unique, miraculously created human being, formed from dust or clay and then given a spirit by God, not as the biological child of human parents.[4]
+Classical Muslim sources generally describe **Adam** as a unique, miraculously created human being, formed from dust or clay and then given a spirit by God, not as the biological child of human parents.[^4]
 
-These texts[4] also present Adam as the first in a chain of human beings — *“the father of humanity”* — from whom later people are called *“children of Adam.”* Within this framework, many scholars read verses such as *“Indeed, the example of Jesus in the sight of Allah is like that of Adam. He created him from dust, then said to him, “Be!” And he was!”* (Qur'an 3:59) as implying that Adam, like Jesus, has an origin that cannot be reduced to ordinary biological ancestry.
+These texts[^4] also present Adam as the first in a chain of human beings — *“the father of humanity”* — from whom later people are called *“children of Adam.”* Within this framework, many scholars read verses such as *“Indeed, the example of Jesus in the sight of Allah is like that of Adam. He created him from dust, then said to him, “Be!” And he was!”* (Qur'an 3:59) as implying that Adam, like Jesus, has an origin that cannot be reduced to ordinary biological ancestry.
 
-I am not the first person to ask whether Adam's story might begin inside a much older human species. Muslim scholars such as **Shoaib Ahmed Malik** have begun to explore this question in detail, arguing that, within a classical Ashʿarī framework, it is possible to accept a long evolutionary history while still holding that Adam's own origin and role are unique.[4]
+I am not the first person to ask whether Adam's story might begin inside a much older human species. Muslim scholars such as **Shoaib Ahmed Malik** have begun to explore this question in detail, arguing that, within a classical Ashʿarī framework, it is possible to accept a long evolutionary history while still holding that Adam's own origin and role are unique.[^4]
 
 ---
 
@@ -50,7 +50,7 @@ Yet both stories, in their own language, describe a movement from raw material t
 
 Once we have two timelines on the table, a deeper question appears: **what is all of this for?** A universe billions of years old, a species unfolding over hundreds of thousands of years, a prophetic story beginning with Adam — none of this really matters unless we ask what kind of life these stories are inviting us into.
 
-Some people, including many thoughtful agnostics and atheists, answer this by saying there is **no built-in purpose** at all. The universe just is,[7] life is a temporary pattern in matter, and any meaning we have is something we create for ourselves before we die. From this angle, talking about an afterlife or divine plan feels like a comforting story we tell to avoid facing the finality of death.
+Some people, including many thoughtful agnostics and atheists, answer this by saying there is **no built-in purpose** at all. The universe just is,[^7] life is a temporary pattern in matter, and any meaning we have is something we create for ourselves before we die. From this angle, talking about an afterlife or divine plan feels like a comforting story we tell to avoid facing the finality of death.
 
 The scientific timeline itself doesn't tell us whether there is any purpose beyond survival and whatever meaning we choose to create. It can describe how long stars burn, when *Homo sapiens* appears, and how civilizations rise and fall, but it stays silent about whether any of this is “for” something.
 
@@ -79,24 +79,21 @@ I cannot walk that journey for anyone else. My hope in writing this is simply to
 
 ---
 
-## Footnotes
+## Notes
 
-- I prefer a description of the early universe that avoids the image of a simple explosion from a single point, since that shorthand can mislead readers about what cosmology actually means. As Henry Reich prefers to call it **“The Everywhere Stretch”** rather than **“Big Bang”**, if you're interested here's the full video where he discusses it in depth.[5]
+- I prefer a description of the early universe that avoids the image of a simple explosion from a single point, since that shorthand can mislead readers about what cosmology actually means. As Henry Reich prefers to call it **“The Everywhere Stretch”** rather than **“Big Bang”**, if you're interested here's the full video where he discusses it in depth.[^5]
 
-- Recent work by **Shoaib Ahmed Malik** surveys several Sunni approaches to evolution and argues that, within an Ashʿarī framework inspired by al‑Ghazālī, Muslims can allow a long evolutionary history while still affirming a special, miraculous origin for Adam.[4]
+- Recent work by **Shoaib Ahmed Malik** surveys several Sunni approaches to evolution and argues that, within an Ashʿarī framework inspired by al‑Ghazālī, Muslims can allow a long evolutionary history while still affirming a special, miraculous origin for Adam.[^4]
 
-- There are several models and open questions about cosmology (about dark matter, dark energy, and early-universe physics). I'm using the standard **13.8 billion year** picture[6] as a working summary rather than a dogma.
+- There are several models and open questions about cosmology (about dark matter, dark energy, and early-universe physics). I'm using the standard **13.8 billion year** picture[^6] as a working summary rather than a dogma.
 
-- Muslim scholars have disagreed for centuries about the exact details of Adam's creation and how to read certain verses and hadith. Recent work explores positions from strict creationism to **“Adamic exceptionalism”** and beyond; my goal here is only to sketch the main shape, not to resolve every disagreement.[4]
+- Muslim scholars have disagreed for centuries about the exact details of Adam's creation and how to read certain verses and hadith. Recent work explores positions from strict creationism to **“Adamic exceptionalism”** and beyond; my goal here is only to sketch the main shape, not to resolve every disagreement.[^4]
 
----
 
-## Appendix (sources)
-
-1. [[1] Smithsonian Human Origins — Our species arose at least 300,000 years ago](https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago){:target="_blank" rel="noopener noreferrer"}
-2. [[2] Smithsonian Magazine — Essential timeline for understanding the evolution of Homo sapiens](https://www.smithsonianmag.com/science-nature/essential-timeline-understanding-evolution-homo-sapiens-180976807/){:target="_blank" rel="noopener noreferrer"}
-3. [[3] Cambridge — Prehistory until the rise of agriculture](https://www.cambridge.org/core/books/abs/human-evolution-beyond-biology-and-culture/prehistory-until-the-rise-of-agriculture/E13E1CB38982EC60EAFFF4E70BFFFF6A){:target="_blank" rel="noopener noreferrer"}
-4. [[4] Islam and Evolution — al-Ghazālī and the modern evolutionary paradigm](https://archive.org/details/islam-and-evolution-al-ghazali-and-the-modern-evolutionary-paradigm_202401/page/94/mode/1up){:target="_blank" rel="noopener noreferrer"}
-5. [[5] Henry Reich — The Everywhere Stretch](https://www.youtube.com/watch?v=q3MWRvLndzs){:target="_blank" rel="noopener noreferrer"}
-6. [[6] NASA Hubble — Science behind the discoveries: Big Bang](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/){:target="_blank" rel="noopener noreferrer"}
-7. [[7] Stanford Encyclopedia of Philosophy — Cosmological argument](https://plato.stanford.edu/entries/cosmological-argument/#Obje1UnivJust){:target="_blank" rel="noopener noreferrer"}
+[^1]: [Smithsonian Human Origins — Our species arose at least 300,000 years ago](https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago)
+[^2]: [Smithsonian Magazine — Essential timeline for understanding the evolution of Homo sapiens](https://www.smithsonianmag.com/science-nature/essential-timeline-understanding-evolution-homo-sapiens-180976807/)
+[^3]: [Cambridge — Prehistory until the rise of agriculture](https://www.cambridge.org/core/books/abs/human-evolution-beyond-biology-and-culture/prehistory-until-the-rise-of-agriculture/E13E1CB38982EC60EAFFF4E70BFFFF6A)
+[^4]: [Islam and Evolution — al-Ghazālī and the modern evolutionary paradigm](https://archive.org/details/islam-and-evolution-al-ghazali-and-the-modern-evolutionary-paradigm_202401/page/94/mode/1up)
+[^5]: [Henry Reich — The Everywhere Stretch](https://www.youtube.com/watch?v=q3MWRvLndzs)
+[^6]: [NASA Hubble — Science behind the discoveries: Big Bang](https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/)
+[^7]: [Stanford Encyclopedia of Philosophy — Cosmological argument](https://plato.stanford.edu/entries/cosmological-argument/#Obje1UnivJust)

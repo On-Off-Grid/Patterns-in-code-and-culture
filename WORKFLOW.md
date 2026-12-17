@@ -17,22 +17,36 @@ is no manual server to run.
 ## 1. Publishing a new write-up (step by step)
 
 ### Step 1 — Create the Markdown source
-Add a new file under `content/notes/published/<slug>.md` with YAML frontmatter:
+
+**Quickest:** scaffold the file with the generator, which writes the frontmatter
+as placeholders and a body paste-area for you:
+
+```bash
+python3 scripts/new_post.py my-note-slug --title "My Note Title"
+# then open content/notes/published/my-note-slug.md, fill the <...> placeholders,
+# paste your Markdown into the body, and set status: "published".
+```
+Handy flags: `--pillar <name>`, `--tags "a,b,c"`, `--summary "…"`, `--date YYYY-MM-DD`,
+`--body-file draft.md` (or `-` to read the body from stdin), `--force` to overwrite.
+Run with no slug to get a dated draft file you rename later. The file starts as
+`status: "draft"` so a half-filled template is never built until you're ready.
+
+**Or by hand:** add a new file under `content/notes/published/<slug>.md` with YAML frontmatter:
 
 ```yaml
 ---
 title: "Title of My Note"
 slug: "my-note-slug"
 date: "YYYY-MM-DD"
-pillar: "student-to-systems"
+pillar: "machine-internals"
 tags: ["systems", "linux", "c++"]
 summary: "A short 1–2 sentence summary shown on the post card."
 status: "published"
 ---
 
-# Title of My Note
-
-Write the article in standard Markdown…
+Write the article in standard Markdown — use `## Headings` (they become the
+article's contents rail) and `[^1]` footnotes for references. Don't add a
+top-level `# Title`; the title comes from the frontmatter…
 ```
 
 - `status` **must** be `"published"` — the build skips anything else (use
@@ -41,17 +55,19 @@ Write the article in standard Markdown…
 - `date` must be `YYYY-MM-DD`; the build formats it for display (e.g. `June 15, 2026`).
 
 ### Step 2 — Pick the pillar (which section the post lands in)
-The `pillar` field decides which section of `blog.html` the post card appears
+The `pillar` field decides which archive section and pillar page the post appears
 under. Use **exactly one** of:
 
 | `pillar` value | Section on the site | For |
 | :--- | :--- | :--- |
-| `student-to-systems` | From student to systems | Tech/IT, AI, research, tools, systems thinking |
-| `fields-to-models` | From fields to models | Agriculture, startups, farming technology |
-| `beyond-the-herd` | Beyond the herd | Society, psychology, human behaviour |
-| `working-memory` | Working memory | Meta-journal: ideas, mindset shifts, revisited lessons |
+| `machine-internals` | Machine Internals | C, assembly, architecture, memory, OS, processes, networking |
+| `reverse-engineering-security` | Reverse Engineering & Security | Binary analysis, vuln research, exploitation, bug bounty |
+| `embedded-connected` | Embedded & Connected Systems | IoT, firmware, microcontrollers, hardware protocols, device security |
+| `culture-field-notes` | Culture & Field Notes | Reflections, society, interdisciplinary notes, tech & culture |
 
-An unknown or missing pillar falls back to `working-memory`.
+An unknown or missing pillar falls back to `culture-field-notes`. Old pillar slugs
+(e.g. `beyond-the-herd`) are remapped automatically, so notes written before the
+redesign still build.
 
 ### Step 3 — Build
 ```bash
@@ -59,13 +75,16 @@ cd ~/Desktop/PORTFOLIO/From_scratch/Patterns-in-code-and-culture
 pip install markdown           # once, if not already installed
 python3 scripts/build_blog.py
 ```
-The build:
-- Renders `content/posts/<slug>.html` from your Markdown (fenced code, tables,
-  footnotes and attribute lists are supported).
-- Formats the date.
-- Regenerates the pillar-grouped cards in `blog.html`, between the
-  `<!-- POSTS:START -->` and `<!-- POSTS:END -->` markers. **Do not hand-edit
-  inside that block** — the build overwrites it every run.
+The build (idempotent — safe to re-run) wraps every page in `templates/base.html`
+and regenerates:
+- `content/posts/<slug>.html` from your Markdown (fenced code, tables, footnotes
+  and attribute lists; the article's contents rail is built from your `##` headings).
+- `index.html`, `blog.html` (archive), `pillars.html`, `pillar/<slug>.html`,
+  `about.html`, `now.html`, `404.html`, plus `feed.xml` and `sitemap.xml`.
+
+**All these files are generated — don't hand-edit them.** Edit the shell
+(`templates/base.html`), the styles (`assets/css/styles.css`), or the page builders
+in `scripts/build_blog.py`, then re-run the build.
 
 ### Step 4 — Preview locally (optional)
 ```bash
@@ -78,7 +97,7 @@ python3 -m http.server 8000
 ```bash
 git checkout main && git pull origin main
 git checkout -b feature/post-<slug>
-git add content/notes/published/<slug>.md content/posts/<slug>.html blog.html
+git add -A   # the note + every regenerated page (posts, index, blog, pillars, pillar/, feed.xml, sitemap.xml)
 git commit -m "feat(blog): add <slug> under <pillar>"
 git push -u origin feature/post-<slug>
 ```
@@ -110,24 +129,21 @@ Full submodule rules live in the umbrella's
 
 ---
 
-## 2. Editing structural pages (no build needed)
+## 2. Editing the site (shell, styles, structural pages)
 
-These are hand-edited HTML, not generated from Markdown:
+Every page is **generated** from one shared shell, so there is no per-page chrome to
+keep in sync. After any change here, **re-run `python3 scripts/build_blog.py`** and
+commit the regenerated HTML.
 
-- **Now page** (current focus): `now.html`
-- **About / Pillars overview**: `about.html`, `pillars.html`
-- **Home**: `index.html`
-- **404**: `404.html`
+- **Shared shell** (head, header/nav, footer, theme + mobile-menu logic):
+  `templates/base.html` — edit once, applies to every page.
 - **Styling**: `assets/css/styles.css`
-- **Post template** (wraps every generated post): `post-template.html`
+- **Structural page content** (home, about, now, 404, archive, pillar pages) and the
+  **pillar config**: the builder functions in `scripts/build_blog.py`.
+- **Post scaffolder** pillar list: `scripts/new_post.py` (keep it in sync with the build).
 
-Edit → commit on a feature branch → PR → merge. Cloudflare redeploys on merge.
-No `build_blog.py` run is needed **unless** you changed a Markdown note or the
-post template.
-
-> If you edit `post-template.html`, re-run `python3 scripts/build_blog.py` so
-> existing posts pick up the new template, and commit the regenerated
-> `content/posts/*.html`.
+There is no `post-template.html` — posts are assembled from `templates/base.html`
+plus the post builder in `build_blog.py`.
 
 ---
 

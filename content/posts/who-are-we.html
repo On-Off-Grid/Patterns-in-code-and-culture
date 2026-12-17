@@ -2,86 +2,180 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Who Are We? — Patterns in Code and Culture</title>
-  <meta
-    name="description"
-    content="A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming."
-  />
+  <meta name="description" content="A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming." />
+  <link rel="canonical" href="https://patterns-in-code-and-culture.pages.dev/content/posts/who-are-we.html" />
 
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet" />
+  <!-- Social preview -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Patterns in Code and Culture" />
+  <meta property="og:title" content="Who Are We? — Patterns in Code and Culture" />
+  <meta property="og:description" content="A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming." />
+  <meta property="og:url" content="https://patterns-in-code-and-culture.pages.dev/content/posts/who-are-we.html" />
+  <meta property="og:image" content="https://patterns-in-code-and-culture.pages.dev/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://patterns-in-code-and-culture.pages.dev/assets/og.png" />
+
+  <link rel="alternate" type="application/rss+xml" title="Patterns in Code and Culture" href="/feed.xml" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f5f1e8'/%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='%230a6a70'%3E%E2%97%A7%3C/text%3E%3C/svg%3E" />
+
+  <!--
+    FONTS
+    - Zodiak: reflective, editorial serif for display + article headings.
+    - Satoshi: clean sans for UI and long-form body text.
+  -->
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,500,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
+
+  <!-- Pre-paint theme: resolve saved choice / system preference before first paint (no flash). -->
+  <script>
+    (function () {
+      try {
+        var t = null;
+        try { t = new URLSearchParams(location.search).get("theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") { t = localStorage.getItem("theme"); }
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 </head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+<body class="reading">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Patterns in Code and Culture home">
-        <span class="brand-mark" aria-hidden="true">◧</span>
-        <span class="brand-text-wrap">
-          <span class="brand-title">Patterns in Code and Culture</span>
-          <span class="brand-subtitle">Notes of a Self-Aware Engineer</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/pillars.html">Pillars</a>
-        <a href="/blog.html">Blog</a>
-        <a href="/now.html">Now</a>
-      </nav>
-
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
-        <span aria-hidden="true">◐</span>
-      </button>
+  <!-- =========================================================
+       SITE HEADER (single source — edit here, applies site-wide)
+     ========================================================= -->
+  <header class="site-chrome">
+    <!-- Magazine masthead: shown on the home page (Inkwell-style) -->
+    <div class="masthead">
+      <div class="container masthead__bar">
+        <span>No. 01 · Est. 2026</span>
+        <span class="masthead__mid">Notes of a Self-Aware Engineer</span>
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+      </div>
+      <div class="container masthead__top">
+        <a class="masthead__word" href="/">Patterns in Code &amp; Culture</a>
+        <p class="masthead__tag">A working notebook on machines, security, and the culture around them.</p>
+      </div>
     </div>
+
+    <!-- Sticky nav row: centred middot nav on every page; compact brand on inner pages -->
+    <div class="navbar">
+      <div class="container navbar__in">
+        <a class="brand" href="/" aria-label="Patterns in Code and Culture — home">
+          <span class="brand-mark" aria-hidden="true">◧</span>
+          <span class="brand-text">
+            <span class="brand-title">Patterns in Code &amp; Culture</span>
+            <span class="brand-sub">Notes of a Self-Aware Engineer</span>
+          </span>
+        </a>
+        <nav class="navlinks" aria-label="Primary">
+          <a href="/" data-nav="home">Home</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/pillars.html" data-nav="pillars">Pillars</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/blog.html" data-nav="archive">Archive</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/now.html" data-nav="now">Now</a><span class="dot" aria-hidden="true">·</span>
+          <a href="/about.html" data-nav="about">About</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+        </nav>
+        <div class="navbar__actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme" title="Toggle light / dark">
+            <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+            <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/pillars.html" data-nav="pillars">Pillars</a>
+      <a href="/blog.html" data-nav="archive">Archive</a>
+      <a href="/now.html" data-nav="now">Now</a>
+      <a href="/about.html" data-nav="about">About</a>
+      <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer" data-nav="portfolio">Portfolio ↗</a>
+    </nav>
   </header>
 
-  <main id="main-content">
-    <article class="post-layout">
-      <div class="container">
-        <header class="post-header">
-          <p class="section-label">Article</p>
-          <p class="post-meta">June 15, 2026 • Beyond the herd</p>
-          <h1>Who Are We?</h1>
-          <p class="post-summary">A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming.</p>
-        </header>
-
-        <section class="post-content">
-          <p>I used to think the question <strong>“Who are we?”</strong> could be answered by choosing one story and rejecting the others. I spent years trying to understand where we fit in the universe, and why the answers always seem to split into competing stories. One story speaks the language of atoms, fossils, and cosmic time; another speaks of Adam, revelation, purpose, and divine wisdom. For a long time I felt forced to choose between them. Now I wonder whether the deeper question is not which one is true enough to survive, but what each one is actually trying to reveal about us.</p>
-<h2>A small disclaimer</h2>
+  <main id="main">
+    <div class="container post-layout">
+      <a class="post-back" href="/blog.html">← All writing</a>
+      <div class="post-grid">
+        <aside class="post-toc" aria-label="Contents">
+          <p class="post-toc__label">Who Are We?</p>
+          <ol>
+            <li><a href="#a-small-disclaimer">A small disclaimer</a></li>
+            <li><a href="#the-scientific-timeline">The scientific timeline</a></li>
+            <li><a href="#the-quranic-timeline-of-adam">The Qur’anic timeline of Adam</a></li>
+            <li><a href="#the-bridge">The bridge</a></li>
+            <li><a href="#what-is-all-of-this-for">What is all of this for?</a></li>
+            <li><a href="#from-who-are-we-to-what-am-i-becoming">From “Who are we?” to “What am I becoming?”</a></li>
+            <li><a href="#questions-to-contemplate">Questions to contemplate</a></li>
+            <li><a href="#notes">Notes</a></li>
+          </ol>
+        </aside>
+        <article class="post-main">
+          <header class="post-header">
+            <p class="post-label">Essay · Field note</p>
+            <h1>Who Are We?</h1>
+            <p class="post-sub">A reflection on the scientific and Qur’anic stories of human origins, and on how the question of where we come from turns into the question of what we are becoming.</p>
+            <div class="post-meta"><span class="pill">Culture &amp; Field Notes</span><span>June 15, 2026</span><span>· 9 min read</span><span>· by Souhail Ouichou</span></div>
+          </header>
+          <details class="post-toc-m"><summary>Contents</summary>
+            <ol>
+              <li><a href="#a-small-disclaimer">A small disclaimer</a></li>
+              <li><a href="#the-scientific-timeline">The scientific timeline</a></li>
+              <li><a href="#the-quranic-timeline-of-adam">The Qur’anic timeline of Adam</a></li>
+              <li><a href="#the-bridge">The bridge</a></li>
+              <li><a href="#what-is-all-of-this-for">What is all of this for?</a></li>
+              <li><a href="#from-who-are-we-to-what-am-i-becoming">From “Who are we?” to “What am I becoming?”</a></li>
+              <li><a href="#questions-to-contemplate">Questions to contemplate</a></li>
+              <li><a href="#notes">Notes</a></li>
+            </ol>
+          </details>
+          <div class="post-content">
+<p>I used to think the question <strong>“Who are we?”</strong> could be answered by choosing one story and rejecting the others. I spent years trying to understand where we fit in the universe, and why the answers always seem to split into competing stories. One story speaks the language of atoms, fossils, and cosmic time; another speaks of Adam, revelation, purpose, and divine wisdom. For a long time I felt forced to choose between them. Now I wonder whether the deeper question is not which one is true enough to survive, but what each one is actually trying to reveal about us.</p>
+<h2 id="a-small-disclaimer">A small disclaimer</h2>
 <p>Before we go any further, a small disclaimer: both the scientific and Islamic stories I mention here have many branches, debates, and details. Astronomers disagree about aspects of cosmology; Muslim scholars differ on how exactly to read some verses about creation and Adam. This article is neither an attempt to win a debate nor a full map of those disagreements. It is an attempt to step back, look at the broader picture, and an invitation for you to start your own journey into the details that matter most to you.</p>
 <hr />
-<h2>The scientific timeline</h2>
-<p>Before any scripture is read, the cosmos already seems to be speaking in its own language of time — the scientific lens takes us into a history measured not in generations, but in millions and billions of years by looking at fossils, stars, and genetic evidence. Current cosmology places the universe at about <strong>13.8 billion years old</strong>,[6] beginning from an extremely hot and dense early state. As the universe cools and structures form, the story narrows from galaxies to planets, and from planets to traces of humanity emerging from stone and bone.</p>
-<p>One of the most important of those traces was found at <strong>Jebel Irhoud</strong>[1] in Morocco, where fossils of early <em>Homo sapiens</em> pushed our species' history much deeper into the past than many had imagined.</p>
-<p>The scientific story of <em>Homo sapiens</em> is not a story of simple “caveman” becoming modern people overnight. It is a long history of gradual change: stone tools, fire, hunting strategies, migration, symbolic behavior, and eventually agriculture and settled life. In that timeline, our species appears not as instantly complete in every sense, but as developing over time through a long process of adaptation and culture.[2][3]</p>
+<h2 id="the-scientific-timeline">The scientific timeline</h2>
+<p>Before any scripture is read, the cosmos already seems to be speaking in its own language of time — the scientific lens takes us into a history measured not in generations, but in millions and billions of years by looking at fossils, stars, and genetic evidence. Current cosmology places the universe at about <strong>13.8 billion years old</strong>,<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup> beginning from an extremely hot and dense early state. As the universe cools and structures form, the story narrows from galaxies to planets, and from planets to traces of humanity emerging from stone and bone.</p>
+<p>One of the most important of those traces was found at <strong>Jebel Irhoud</strong><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> in Morocco, where fossils of early <em>Homo sapiens</em> pushed our species' history much deeper into the past than many had imagined.</p>
+<p>The scientific story of <em>Homo sapiens</em> is not a story of simple “caveman” becoming modern people overnight. It is a long history of gradual change: stone tools, fire, hunting strategies, migration, symbolic behavior, and eventually agriculture and settled life. In that timeline, our species appears not as instantly complete in every sense, but as developing over time through a long process of adaptation and culture.<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup><sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup></p>
 <p>In that sense, the scientific timeline presents humanity as <strong>unfolding over time</strong>, rather than arriving all at once in a fully articulated form. This slow biological and cultural unfolding raises a deeper question: <em>is the first fully responsible human in the Qur'an's sense the same thing as the first anatomically modern human in the scientific sense?</em></p>
 <hr />
-<h2>The Qur’anic timeline of Adam</h2>
-<p>Classical Muslim sources generally describe <strong>Adam</strong> as a unique, miraculously created human being, formed from dust or clay and then given a spirit by God, not as the biological child of human parents.[4]</p>
-<p>These texts[4] also present Adam as the first in a chain of human beings — <em>“the father of humanity”</em> — from whom later people are called <em>“children of Adam.”</em> Within this framework, many scholars read verses such as <em>“Indeed, the example of Jesus in the sight of Allah is like that of Adam. He created him from dust, then said to him, “Be!” And he was!”</em> (Qur'an 3:59) as implying that Adam, like Jesus, has an origin that cannot be reduced to ordinary biological ancestry.</p>
-<p>I am not the first person to ask whether Adam's story might begin inside a much older human species. Muslim scholars such as <strong>Shoaib Ahmed Malik</strong> have begun to explore this question in detail, arguing that, within a classical Ashʿarī framework, it is possible to accept a long evolutionary history while still holding that Adam's own origin and role are unique.[4]</p>
+<h2 id="the-quranic-timeline-of-adam">The Qur’anic timeline of Adam</h2>
+<p>Classical Muslim sources generally describe <strong>Adam</strong> as a unique, miraculously created human being, formed from dust or clay and then given a spirit by God, not as the biological child of human parents.<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
+<p>These texts<sup id="fnref2:4"><a class="footnote-ref" href="#fn:4">4</a></sup> also present Adam as the first in a chain of human beings — <em>“the father of humanity”</em> — from whom later people are called <em>“children of Adam.”</em> Within this framework, many scholars read verses such as <em>“Indeed, the example of Jesus in the sight of Allah is like that of Adam. He created him from dust, then said to him, “Be!” And he was!”</em> (Qur'an 3:59) as implying that Adam, like Jesus, has an origin that cannot be reduced to ordinary biological ancestry.</p>
+<p>I am not the first person to ask whether Adam's story might begin inside a much older human species. Muslim scholars such as <strong>Shoaib Ahmed Malik</strong> have begun to explore this question in detail, arguing that, within a classical Ashʿarī framework, it is possible to accept a long evolutionary history while still holding that Adam's own origin and role are unique.<sup id="fnref3:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 <hr />
-<h2>The bridge</h2>
+<h2 id="the-bridge">The bridge</h2>
 <p>Seen side by side, the scientific and Qur'an's stories are not talking about exactly the same layer of reality. The scientific account follows bodies and cultures across deep time: when <em>Homo sapiens</em> appears in the fossil record, when tools and fire and agriculture emerge. The Qur'an's account begins when a particular human is created, taught, and addressed by God, and when a moral and prophetic history starts. One story asks mainly <strong>how</strong> a certain kind of creature unfolded; the other asks <strong>when</strong> a certain kind of responsibility and relationship with the Creator began.</p>
 <p>Yet both stories, in their own language, describe a movement from raw material to higher order. Dust becomes stars and planets; dust becomes Adam's body. Life gradually becomes capable of symbolic language and culture; Adam is taught the names and made a <strong>vicegerent (khalīfah)</strong>. For me the question is not which story must erase the other, but whether we can learn to read them together <em>without pretending they are saying exactly the same thing</em>.</p>
 <hr />
-<h2>What is all of this for?</h2>
+<h2 id="what-is-all-of-this-for">What is all of this for?</h2>
 <p>Once we have two timelines on the table, a deeper question appears: <strong>what is all of this for?</strong> A universe billions of years old, a species unfolding over hundreds of thousands of years, a prophetic story beginning with Adam — none of this really matters unless we ask what kind of life these stories are inviting us into.</p>
-<p>Some people, including many thoughtful agnostics and atheists, answer this by saying there is <strong>no built-in purpose</strong> at all. The universe just is,[7] life is a temporary pattern in matter, and any meaning we have is something we create for ourselves before we die. From this angle, talking about an afterlife or divine plan feels like a comforting story we tell to avoid facing the finality of death.</p>
+<p>Some people, including many thoughtful agnostics and atheists, answer this by saying there is <strong>no built-in purpose</strong> at all. The universe just is,<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">7</a></sup> life is a temporary pattern in matter, and any meaning we have is something we create for ourselves before we die. From this angle, talking about an afterlife or divine plan feels like a comforting story we tell to avoid facing the finality of death.</p>
 <p>The scientific timeline itself doesn't tell us whether there is any purpose beyond survival and whatever meaning we choose to create. It can describe how long stars burn, when <em>Homo sapiens</em> appears, and how civilizations rise and fall, but it stays silent about whether any of this is “for” something.</p>
 <p>Contrastingly, the <strong>Qur'anic vision</strong>, which I was raised with and keep returning to, sees things differently. It speaks of a deliberate creation, of humans being tested, of an afterlife in which hidden realities and intentions are revealed, and a life here as a brief passage in a larger journey. In that view our timeline — whether measured in thousands or billions of years — is not a closed loop but a <strong>corridor</strong>.</p>
 <p>I won't pretend to be neutral here. I do not see life as a movie that simply ends with the credits of death. For me, the idea that we are created, tested, and then brought back to life for a final clarity about our actions makes more sense than the idea that all of this complexity is an accident with no further horizon. But I also know that this is a conviction I hold as a believer; it is not something a microscope can prove or disprove.</p>
 <hr />
-<h2>From “Who are we?” to “What am I becoming?”</h2>
+<h2 id="from-who-are-we-to-what-am-i-becoming">From “Who are we?” to “What am I becoming?”</h2>
 <p>If the Islamic story is right that we are created with a purpose and will be held accountable, then the question <strong>“Who are we?”</strong> immediately becomes <strong>“What kind of person am I becoming?”</strong> This is where the neglected language of <em>tazkiyah</em> — purifying the self (soul), not just informing the mind — comes back in. The point is not just to map our timeline, but to shape our character along it.</p>
 <p>For me the real value of putting these stories side by side is not to decide which camp we belong to, but to notice what kind of <strong>human</strong> each story is asking us to become. If there is a Creator and an afterlife, then the timeline is not just information; rather a context for responsibility and inner work. If there is not, then we still have to decide what kind of life is worth living inside a finite universe. Either way, the question returns to the self.</p>
 <p>I cannot walk that journey for anyone else. My hope in writing this is simply to offer one pattern that helped me: to see the scientific story as describing <strong>how</strong> our bodies and world unfolded, and the Qur'anic story as describing <strong>when</strong> our moral and spiritual story begins — and then ask, very personally, <em>what kind of heart I am bringing to both</em>.</p>
 <hr />
-<h2>Questions to contemplate</h2>
+<h2 id="questions-to-contemplate">Questions to contemplate</h2>
 <ul>
 <li>Was the universe with its depth and complexities created by chance and without a purpose?  </li>
 <li>What story about the universe and humanity do I actually live by, not just repeat with my mouth?  </li>
@@ -89,74 +183,153 @@
 <li>If I discovered tomorrow that some parts of my picture were wrong, am I more attached to being right or to being honest?</li>
 </ul>
 <hr />
-<h2>Footnotes</h2>
+<h2 id="notes">Notes</h2>
 <ul>
 <li>
-<p>I prefer a description of the early universe that avoids the image of a simple explosion from a single point, since that shorthand can mislead readers about what cosmology actually means. As Henry Reich prefers to call it <strong>“The Everywhere Stretch”</strong> rather than <strong>“Big Bang”</strong>, if you're interested here's the full video where he discusses it in depth.[5]</p>
+<p>I prefer a description of the early universe that avoids the image of a simple explosion from a single point, since that shorthand can mislead readers about what cosmology actually means. As Henry Reich prefers to call it <strong>“The Everywhere Stretch”</strong> rather than <strong>“Big Bang”</strong>, if you're interested here's the full video where he discusses it in depth.<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
 </li>
 <li>
-<p>Recent work by <strong>Shoaib Ahmed Malik</strong> surveys several Sunni approaches to evolution and argues that, within an Ashʿarī framework inspired by al‑Ghazālī, Muslims can allow a long evolutionary history while still affirming a special, miraculous origin for Adam.[4]</p>
+<p>Recent work by <strong>Shoaib Ahmed Malik</strong> surveys several Sunni approaches to evolution and argues that, within an Ashʿarī framework inspired by al‑Ghazālī, Muslims can allow a long evolutionary history while still affirming a special, miraculous origin for Adam.<sup id="fnref5:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 </li>
 <li>
-<p>There are several models and open questions about cosmology (about dark matter, dark energy, and early-universe physics). I'm using the standard <strong>13.8 billion year</strong> picture[6] as a working summary rather than a dogma.</p>
+<p>There are several models and open questions about cosmology (about dark matter, dark energy, and early-universe physics). I'm using the standard <strong>13.8 billion year</strong> picture<sup id="fnref2:6"><a class="footnote-ref" href="#fn:6">6</a></sup> as a working summary rather than a dogma.</p>
 </li>
 <li>
-<p>Muslim scholars have disagreed for centuries about the exact details of Adam's creation and how to read certain verses and hadith. Recent work explores positions from strict creationism to <strong>“Adamic exceptionalism”</strong> and beyond; my goal here is only to sketch the main shape, not to resolve every disagreement.[4]</p>
+<p>Muslim scholars have disagreed for centuries about the exact details of Adam's creation and how to read certain verses and hadith. Recent work explores positions from strict creationism to <strong>“Adamic exceptionalism”</strong> and beyond; my goal here is only to sketch the main shape, not to resolve every disagreement.<sup id="fnref4:4"><a class="footnote-ref" href="#fn:4">4</a></sup></p>
 </li>
 </ul>
+<div class="footnote">
 <hr />
-<h2>Appendix (sources)</h2>
 <ol>
-<li><a href="https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago" rel="noopener noreferrer" target="_blank">[1] Smithsonian Human Origins — Our species arose at least 300,000 years ago</a></li>
-<li><a href="https://www.smithsonianmag.com/science-nature/essential-timeline-understanding-evolution-homo-sapiens-180976807/" rel="noopener noreferrer" target="_blank">[2] Smithsonian Magazine — Essential timeline for understanding the evolution of Homo sapiens</a></li>
-<li><a href="https://www.cambridge.org/core/books/abs/human-evolution-beyond-biology-and-culture/prehistory-until-the-rise-of-agriculture/E13E1CB38982EC60EAFFF4E70BFFFF6A" rel="noopener noreferrer" target="_blank">[3] Cambridge — Prehistory until the rise of agriculture</a></li>
-<li><a href="https://archive.org/details/islam-and-evolution-al-ghazali-and-the-modern-evolutionary-paradigm_202401/page/94/mode/1up" rel="noopener noreferrer" target="_blank">[4] Islam and Evolution — al-Ghazālī and the modern evolutionary paradigm</a></li>
-<li><a href="https://www.youtube.com/watch?v=q3MWRvLndzs" rel="noopener noreferrer" target="_blank">[5] Henry Reich — The Everywhere Stretch</a></li>
-<li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/" rel="noopener noreferrer" target="_blank">[6] NASA Hubble — Science behind the discoveries: Big Bang</a></li>
-<li><a href="https://plato.stanford.edu/entries/cosmological-argument/#Obje1UnivJust" rel="noopener noreferrer" target="_blank">[7] Stanford Encyclopedia of Philosophy — Cosmological argument</a></li>
+<li id="fn:1">
+<p><a href="https://humanorigins.si.edu/research/whats-hot-human-origins/our-species-arose-least-300000-years-ago">Smithsonian Human Origins — Our species arose at least 300,000 years ago</a>&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p><a href="https://www.smithsonianmag.com/science-nature/essential-timeline-understanding-evolution-homo-sapiens-180976807/">Smithsonian Magazine — Essential timeline for understanding the evolution of Homo sapiens</a>&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p><a href="https://www.cambridge.org/core/books/abs/human-evolution-beyond-biology-and-culture/prehistory-until-the-rise-of-agriculture/E13E1CB38982EC60EAFFF4E70BFFFF6A">Cambridge — Prehistory until the rise of agriculture</a>&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p><a href="https://archive.org/details/islam-and-evolution-al-ghazali-and-the-modern-evolutionary-paradigm_202401/page/94/mode/1up">Islam and Evolution — al-Ghazālī and the modern evolutionary paradigm</a>&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref3:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref4:4" title="Jump back to footnote 4 in the text">&#8617;</a><a class="footnote-backref" href="#fnref5:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p><a href="https://www.youtube.com/watch?v=q3MWRvLndzs">Henry Reich — The Everywhere Stretch</a>&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-big-bang/">NASA Hubble — Science behind the discoveries: Big Bang</a>&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a><a class="footnote-backref" href="#fnref2:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:7">
+<p><a href="https://plato.stanford.edu/entries/cosmological-argument/#Obje1UnivJust">Stanford Encyclopedia of Philosophy — Cosmological argument</a>&#160;<a class="footnote-backref" href="#fnref:7" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
 </ol>
-        </section>
-
-        <footer class="post-footer">
-          <p class="section-text">
-            Filed under: <a href="/blog.html#beyond-the-herd">Beyond the herd</a> (<a href="/pillars.html">Pillars Overview</a>)
-          </p>
-        </footer>
+</div>
+          </div>
+          <footer class="post-footer">
+            <nav class="prevnext" aria-label="Article navigation"><span class="dim">← This is the first entry</span><a href="/blog.html">All writing →</a></nav>
+            <div class="authorcard"><span class="authorcard__av" aria-hidden="true">S</span><div><b>Souhail Ouichou</b><p>Systems-oriented developer — C, assembly, reverse engineering and embedded security.</p><a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a> · <a href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
+          </footer>
+        </article>
+        <aside class="post-ruler" aria-hidden="true">
+          <ol>
+            <li style="top:6%">I</li>
+            <li style="top:19%">II</li>
+            <li style="top:31%">III</li>
+            <li style="top:44%">IV</li>
+            <li style="top:56%">V</li>
+            <li style="top:69%">VI</li>
+            <li style="top:81%">VII</li>
+            <li style="top:94%">VIII</li>
+            <span class="mark" id="rulerMark"></span>
+          </ol>
+        </aside>
       </div>
-    </article>
+    </div>
+
   </main>
 
+  <!-- =========================================================
+       SITE FOOTER (single source)
+     ========================================================= -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Patterns in Code and Culture — Notes of a Self-Aware Engineer.</p>
-      <p>Built as a homepage draft meant to evolve over time.</p>
+      <p><strong>Patterns in Code &amp; Culture</strong> — Notes of a Self-Aware Engineer.</p>
+      <p class="footer-links">
+        <a href="/blog.html">Archive</a> ·
+        <a href="/feed.xml">RSS</a> ·
+        <a href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Portfolio</a> ·
+        <a href="https://github.com/On-Off-Grid" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
     </div>
   </footer>
 
+  <!-- Behaviour (single source): theme toggle, mobile menu, reading progress, TOC scrollspy. -->
   <script>
     (function () {
-      const root = document.documentElement;
-      const toggle = document.querySelector('[data-theme-toggle]');
+      var root = document.documentElement;
 
-      let savedTheme = null;
-      try {
-        savedTheme = localStorage.getItem('theme');
-      } catch (e) {}
-
-      let theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      root.setAttribute('data-theme', theme);
-
+      /* Theme toggle + system sync (only while the visitor hasn't chosen) */
+      var toggle = document.querySelector("[data-theme-toggle]");
       if (toggle) {
-        toggle.addEventListener('click', function () {
-          theme = theme === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', theme);
-          try {
-            localStorage.setItem('theme', theme);
-          } catch (e) {}
+        toggle.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
         });
       }
-    }());
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onMq = function (e) {
+        var saved = null; try { saved = localStorage.getItem("theme"); } catch (x) {}
+        if (!saved) root.setAttribute("data-theme", e.matches ? "dark" : "light");
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+
+      /* Mobile menu */
+      var nt = document.getElementById("navToggle");
+      var mn = document.getElementById("mobileNav");
+      if (nt && mn) {
+        nt.addEventListener("click", function () {
+          var open = mn.classList.toggle("is-open");
+          nt.setAttribute("aria-expanded", String(open));
+        });
+        mn.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && mn.classList.contains("is-open")) { mn.classList.remove("is-open"); nt.setAttribute("aria-expanded", "false"); nt.focus(); }
+        });
+      }
+
+      /* Reading progress (article pages only) */
+      var bar = document.getElementById("readingBar");
+      var article = document.querySelector(".post-layout, .post-content");
+      if (bar && article) {
+        var ticking = false;
+        var upd = function () {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var f = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+          bar.style.transform = "scaleX(" + f + ")";
+          var mark = document.getElementById("rulerMark");
+          if (mark) mark.style.top = (f * 100) + "%";
+          ticking = false;
+        };
+        window.addEventListener("scroll", function () { if (!ticking) { requestAnimationFrame(upd); ticking = true; } }, { passive: true });
+        window.addEventListener("resize", upd); upd();
+      }
+
+      /* TOC scrollspy */
+      var tocLinks = [].slice.call(document.querySelectorAll(".post-toc a"));
+      if (tocLinks.length && "IntersectionObserver" in window) {
+        var map = {};
+        tocLinks.forEach(function (a) { var id = (a.getAttribute("href") || "").replace(/^#/, ""); var t = document.getElementById(id); if (t) map[id] = a; });
+        var obs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { tocLinks.forEach(function (l) { l.classList.remove("active"); }); if (map[e.target.id]) map[e.target.id].classList.add("active"); }
+          });
+        }, { rootMargin: "-15% 0px -75% 0px" });
+        Object.keys(map).forEach(function (id) { var t = document.getElementById(id); if (t) obs.observe(t); });
+      }
+    })();
   </script>
 </body>
 </html>
