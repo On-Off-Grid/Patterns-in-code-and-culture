@@ -169,7 +169,7 @@ def arc_item(p):
 
 
 # ---- page builders ---------------------------------------------------------
-def build_home(base, posts):
+def build_home(base, posts, home_about):
     featured = posts[0] if posts else None
     recent = posts[:6]
     # pillar counts
@@ -231,22 +231,7 @@ def build_home(base, posts):
         '    </div></section>\n'
     )
 
-    content = (
-        feat + recent_block + pillars_block +
-        '    <section class="section"><div class="container about-grid">\n'
-        '      <div>\n'
-        '        <p class="kicker">About the author</p>\n'
-        '        <h2>A systems-oriented developer documenting the climb from student to engineer.</h2>\n'
-        f'        <p>I\'m {esc(AUTHOR)} — based in Morocco, working up from C and assembly toward reverse engineering, operating systems and embedded security. This journal is the reflective counterpart to my engineering work: what I read, question, and don\'t want time to erase.</p>\n'
-        '      </div>\n'
-        '      <aside class="xcard">\n'
-        '        <p class="kicker">The other half</p>\n'
-        '        <h3>Engineering portfolio</h3>\n'
-        '        <p>Selected systems and security projects, current focus, and where the work is heading.</p>\n'
-        '        <a class="button button-primary" href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Visit the portfolio →</a>\n'
-        '      </aside>\n'
-        '    </div></section>\n'
-    )
+    content = feat + recent_block + pillars_block + home_about
     return render_base(base, title="Patterns in Code and Culture — a research journal",
                        desc="A working notebook on computer systems, reverse engineering, embedded devices, and the culture around technology.",
                        canonical=SITE + "/", content=content, body_class="nav-home")
@@ -427,68 +412,21 @@ def _roman(n):
     return out
 
 
-def build_about(base):
-    content = (
-        '    <div class="container">\n'
-        '      <div class="page-head"><p class="num">About</p>\n'
-        '        <h1>Where I document how my thinking evolves.</h1>\n'
-        '        <p>A personal journal in public — tracking what I learn across systems, security, hardware and the culture of technology, while growing from student to engineer.</p>\n'
-        '      </div>\n'
-        '      <section class="section about-grid" style="padding-top:2.5rem">\n'
-        '        <div>\n'
-        '          <p class="kicker">Who I am</p>\n'
-        '          <h2>A learner, builder and observer connecting systems with lived reality.</h2>\n'
-        f'          <p>I\'m {esc(AUTHOR)}, based in Morocco. I\'m working up from C and assembly toward reverse engineering, operating systems and embedded/hardware security. I\'m interested in how technology shapes people, how people shape technology, and where those ideas meet the machine.</p>\n'
-        '          <p style="margin-top:0.8rem">Some entries are short lab notes; some are longer essays. The goal is not to sound finished — it is to leave a faithful record of how understanding is built.</p>\n'
-        '        </div>\n'
-        '        <aside class="xcard"><p class="kicker">Elsewhere</p><h3>Engineering portfolio</h3>'
-        '<p>Selected systems and security projects, and where the work is heading.</p>'
-        '<a class="button button-primary" href="https://on-off-grid.github.io/souhail-portfolio/" target="_blank" rel="noopener noreferrer">Visit the portfolio →</a></aside>\n'
-        '      </section>\n'
-        '    </div>\n'
-    )
+def build_about(base, frag):
     return render_base(base, title="About — Patterns in Code and Culture",
                        desc="About the author and the journal: documenting the climb from student to systems engineer.",
-                       canonical=SITE + "/about.html", content=content, body_class="nav-about")
+                       canonical=SITE + "/about.html", content=frag, body_class="nav-about")
 
 
-def build_now(base):
-    cards = [
-        ("01", "Low-level C &amp; x86-64 assembly", "The C/ASM boundary, calling conventions, the stack and memory layout, and reading what the compiler actually emits (Heavy Wizardry 101, in a sandbox)."),
-        ("02", "Reverse engineering &amp; exploitation", "Disassembly, static and dynamic analysis, and the fundamentals of exploitation and malware behaviour. Study and labs only, on code I own or am authorized to test."),
-        ("03", "Systems &amp; networking depth", "Consolidating sockets, IPC, the network stack, containerized services (Docker, Nginx TLS, PHP-FPM / MariaDB) and secure transport."),
-        ("04", "This journal", "Keeping it a lightweight, framework-light logbook — short notes as I learn, rather than polished essays."),
-        ("05", "Security foundations", "Secure configuration, network isolation, cryptographic protocols and minimal-attack-surface principles — the defensive counterpart to the offensive study."),
-    ]
-    grid = "\n".join(
-        f'        <article class="pillar-card"><p class="num">{n}</p><h3>{t}</h3><p>{d}</p></article>'
-        for n, t, d in cards
-    )
-    content = (
-        '    <div class="container">\n'
-        '      <div class="page-head"><p class="num">Current focus</p>\n'
-        '        <h1>What I\'m working on now</h1>\n'
-        '        <p>A snapshot of my active priorities: going lower into C, assembly and reverse engineering while consolidating systems and networking depth. Inspired by the /now page movement. Last updated December 2026.</p>\n'
-        '      </div>\n'
-        '      <section class="section" style="padding-top:2.5rem">\n'
-        f'        <div class="pillars-grid">\n{grid}\n        </div>\n'
-        '      </section>\n'
-        '    </div>\n'
-    )
+def build_now(base, frag):
     return render_base(base, title="Now — Patterns in Code and Culture",
                        desc="What I'm currently focused on: low-level C, x86-64 assembly, reverse engineering, and systems depth.",
-                       canonical=SITE + "/now.html", content=content, body_class="nav-now")
+                       canonical=SITE + "/now.html", content=frag, body_class="nav-now")
 
 
-def build_404(base):
-    content = (
-        '    <div class="container">\n'
-        '      <div class="page-head"><p class="num">404</p><h1>Page not found</h1>\n'
-        '        <p>The page does not exist or has moved. Return to the <a href="/" style="color:var(--primary)">homepage</a> or the <a href="/blog.html" style="color:var(--primary)">archive</a>.</p></div>\n'
-        '    </div>\n'
-    )
+def build_404(base, frag):
     return render_base(base, title="404 — Page not found", desc="Page not found.",
-                       canonical=SITE + "/404.html", content=content)
+                       canonical=SITE + "/404.html", content=frag)
 
 
 def build_feed(posts):
@@ -573,12 +511,17 @@ def main():
         path.write_text(text, encoding="utf-8")
         print(f"[build] {path.relative_to(base_dir)}")
 
-    write(base_dir / "index.html", build_home(base_html, posts))
+    # Editable page content lives in content/pages/*.html (not in this script).
+    pages_dir = base_dir / "content" / "pages"
+    def frag(name):
+        return (pages_dir / name).read_text(encoding="utf-8")
+
+    write(base_dir / "index.html", build_home(base_html, posts, frag("home-about.html")))
     write(base_dir / "blog.html", build_archive(base_html, posts))
     write(base_dir / "pillars.html", build_pillars_overview(base_html, posts))
-    write(base_dir / "about.html", build_about(base_html))
-    write(base_dir / "now.html", build_now(base_html))
-    write(base_dir / "404.html", build_404(base_html))
+    write(base_dir / "about.html", build_about(base_html, frag("about.html")))
+    write(base_dir / "now.html", build_now(base_html, frag("now.html")))
+    write(base_dir / "404.html", build_404(base_html, frag("notfound.html")))
     for slug in PILLARS:
         write(base_dir / "pillar" / f"{slug}.html", build_pillar_page(base_html, slug, posts))
     # posts: prev = older, next = newer (list is newest-first)
